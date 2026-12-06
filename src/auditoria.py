@@ -250,6 +250,25 @@ def publicar_painel(pasta: Path, payload: dict) -> None:
         html_path.write_text(html, encoding="utf-8")
 
 
+def publicar_simulador(pasta: Path, base: dict, conversas: list[dict], auditorias: list[dict], cfg: Config) -> None:
+    """Embute conversas, regras e o resultado do Python no simulador (docs/simulador.html), que roda offline."""
+    html_path = pasta / "simulador.html"
+    if not html_path.exists():
+        return
+    dados = {
+        "gerado_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "parametros": {"rag_top_k": cfg.rag_top_k, "rag_limiar": cfg.rag_limiar},
+        "regras": base,
+        "conversas": conversas,
+        "esperado": {a["conversa_id"]: {"nota": a["nota"], "infracoes": [i["regra_id"] for i in a["infracoes"]]}
+                     for a in auditorias if a["modo"] == "simulado"},
+    }
+    embutido = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
+    bloco = f'<!--SIM_START--><script id="sim" type="application/json">{embutido}</script><!--SIM_END-->'
+    html = re.sub(r"<!--SIM_START-->.*?<!--SIM_END-->", lambda _: bloco, html_path.read_text(encoding="utf-8"), flags=re.S)
+    html_path.write_text(html, encoding="utf-8")
+
+
 # ================================================================ orquestração
 
 def executar(cfg: Config | None = None, enviar: bool = True) -> dict:
@@ -315,6 +334,7 @@ def executar(cfg: Config | None = None, enviar: bool = True) -> dict:
     }
     with ex.etapa("painel"):
         publicar_painel(Path(cfg.pasta_painel), payload)
+        publicar_simulador(Path(cfg.pasta_painel), base, validas, auditorias, cfg)
     return payload
 
 
