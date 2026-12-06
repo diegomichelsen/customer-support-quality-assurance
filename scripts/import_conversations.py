@@ -41,11 +41,11 @@ print("OK: Credenciais do PostgreSQL carregadas.")
 # ==========================================
 
 # Pasta com os JSONs de conversas.
-# Padrão: data/synthetic/conversations (dentro do projeto).
+# Padrão: data/conversas (dentro do projeto).
 # Para usar outra pasta, defina CONVERSATIONS_DIR no arquivo .env.
 PASTA = Path(
     os.getenv("CONVERSATIONS_DIR")
-    or BASE_DIR / "data" / "synthetic" / "conversations"
+    or BASE_DIR / "data" / "conversas"
 )
 
 if not PASTA.is_dir():

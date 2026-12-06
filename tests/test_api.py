@@ -66,6 +66,7 @@ class FakeConnection:
 @pytest.fixture
 def fake_db(monkeypatch):
     """Troca a conexão real pela falsa apenas durante o teste que pedir esta fixture."""
+    monkeypatch.setattr(main, "DATABASE_URL", "postgresql://fake")
     monkeypatch.setattr(main, "get_connection", lambda: FakeConnection())
 
 

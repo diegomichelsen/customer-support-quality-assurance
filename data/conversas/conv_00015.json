@@ -1,0 +1,135 @@
+{
+  "id": "conv_00015",
+  "brand_id": "brand_gamma",
+  "channel": "whatsapp",
+  "status": "closed",
+  "created_at": "2026-11-23T22:59:00Z",
+  "closed_at": "2026-11-23T23:26:00Z",
+  "customer": {
+    "id": "cust_06292",
+    "name": "Marcos Henriques",
+    "email": "marcos@example.com"
+  },
+  "assignee": {
+    "id": "agent_02",
+    "name": "Bruno Tavares"
+  },
+  "messages": [
+    {
+      "id": "conv_00015_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-23T22:59:29Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_06292",
+      "body": "Não consigo concluir a validação do meu cadastro, o documento sempre é recusado. Já estou frustrada com isso.",
+      "created_at": "2026-11-23T23:00:32Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-23T23:02:07Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Para validar o cadastro, envie uma foto nítida do documento, sem reflexos.",
+      "created_at": "2026-11-23T23:05:22Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_06292",
+      "body": "Já tentei isso e não resolveu. Quero falar com uma pessoa agora.",
+      "created_at": "2026-11-23T23:09:20Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-23T23:11:14Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Olá, Marcos! Aqui é Bruno, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-23T23:12:21Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Pode me explicar novamente o que aconteceu?",
+      "created_at": "2026-11-23T23:13:50Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_06292",
+      "body": "Como eu disse antes: Não consigo concluir a validação do meu cadastro, o documento sempre é recusado.",
+      "created_at": "2026-11-23T23:15:58Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "A foto do documento chegou cortada nas bordas. Pode enviar uma nova foto mostrando o documento inteiro, em local iluminado? Assim a validação é refeita.",
+      "created_at": "2026-11-23T23:18:49Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_11",
+      "sequence": 11,
+      "author_type": "customer",
+      "author_id": "cust_06292",
+      "body": "Ok, obrigado.",
+      "created_at": "2026-11-23T23:22:18Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00015_msg_12",
+      "sequence": 12,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Ok.",
+      "created_at": "2026-11-23T23:26:00Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

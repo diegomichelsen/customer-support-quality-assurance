@@ -1,0 +1,117 @@
+{
+  "id": "conv_00026",
+  "brand_id": "brand_beta",
+  "channel": "whatsapp",
+  "status": "closed",
+  "created_at": "2026-11-01T12:15:00Z",
+  "closed_at": "2026-11-01T12:41:29Z",
+  "customer": {
+    "id": "cust_08432",
+    "name": "Gabriela Barros",
+    "email": "gabriela@example.com"
+  },
+  "assignee": {
+    "id": "agent_03",
+    "name": "Carla Menezes"
+  },
+  "messages": [
+    {
+      "id": "conv_00026_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-01T12:15:40Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_08432",
+      "body": "Pedi um saque de R$ 350 ontem e até agora não caiu na minha conta.",
+      "created_at": "2026-11-01T12:19:08Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-01T12:22:56Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Saques são processados em até 1 dia útil. Você pode acompanhar em Carteira > Histórico.",
+      "created_at": "2026-11-01T12:24:59Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_08432",
+      "body": "Prefiro falar com um atendente, por favor.",
+      "created_at": "2026-11-01T12:27:12Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-01T12:28:29Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_03",
+      "body": "Olá, Gabriela! Aqui é Carla, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-01T12:30:04Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_03",
+      "body": "Verifiquei aqui e o seu saque de R$ 350 está em processamento no banco. O prazo é de até 1 dia útil, então deve ser concluído até amanhã.",
+      "created_at": "2026-11-01T12:35:12Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_08432",
+      "body": "Certo, vou aguardar.",
+      "created_at": "2026-11-01T12:39:11Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00026_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_03",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-01T12:41:29Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

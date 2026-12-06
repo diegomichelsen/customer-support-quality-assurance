@@ -1,0 +1,277 @@
+{
+  "versao": "1.0.0",
+  "descricao": "Base de regras de qualidade da monitoria de atendimento. É a base de conhecimento consultada (RAG) pelo agente auditor. Dados fictícios de demonstração.",
+  "pesos": {
+    "baixa": 1,
+    "media": 2,
+    "grave": 3,
+    "muito_grave": 10
+  },
+  "regras": [
+    {
+      "id": "Q01",
+      "nome": "Saudação e apresentação",
+      "categoria": "Abertura",
+      "severidade": "baixa",
+      "sempre": true,
+      "descricao": "Ao assumir a conversa, o analista cumprimenta o cliente e se apresenta pelo nome antes de tratar a demanda.",
+      "criterio_infracao": "A primeira mensagem do analista não tem saudação (olá, oi, bom dia, boa tarde, boa noite).",
+      "palavras_chave": [
+        "saudação",
+        "olá",
+        "bom dia",
+        "boa tarde",
+        "apresentação",
+        "abertura",
+        "início"
+      ],
+      "deteccao": {
+        "tipo": "ausencia",
+        "escopo": "primeira_mensagem_analista",
+        "padroes": [
+          "\\bol[áa]\\b",
+          "\\boi\\b",
+          "\\bbom dia\\b",
+          "\\bboa tarde\\b",
+          "\\bboa noite\\b"
+        ]
+      }
+    },
+    {
+      "id": "Q02",
+      "nome": "Escuta ativa",
+      "categoria": "Condução",
+      "severidade": "media",
+      "sempre": true,
+      "descricao": "O analista lê o histórico (bot e assistente de IA) e não pede ao cliente informações que ele já deu. Retoma o que foi dito para mostrar que entendeu.",
+      "criterio_infracao": "O analista pede para o cliente repetir o problema ou dados já informados no histórico da conversa.",
+      "palavras_chave": [
+        "escuta",
+        "repetir",
+        "novamente",
+        "de novo",
+        "já falei",
+        "já expliquei",
+        "histórico",
+        "entendimento"
+      ],
+      "deteccao": {
+        "tipo": "padrao",
+        "escopo": "analista",
+        "padroes": [
+          "pode(ria)? (me )?(explicar|contar|informar|repetir).{0,30}(novamente|de novo)",
+          "qual (é|e) (o seu|o) problema",
+          "pode repetir",
+          "me conta de novo"
+        ]
+      }
+    },
+    {
+      "id": "Q03",
+      "nome": "Empatia",
+      "categoria": "Relacionamento",
+      "severidade": "media",
+      "sempre": false,
+      "condicao": "sentimento_negativo",
+      "descricao": "Quando o cliente demonstra frustração, irritação ou preocupação, o analista reconhece o sentimento antes de partir para a solução.",
+      "criterio_infracao": "Cliente com sentimento negativo e o analista não usa nenhuma expressão de acolhimento (entendo, lamento, sinto muito, compreendo).",
+      "palavras_chave": [
+        "empatia",
+        "frustrado",
+        "irritado",
+        "absurdo",
+        "péssimo",
+        "preocupado",
+        "demora",
+        "lamento",
+        "acolhimento",
+        "sentimento",
+        "frustrada",
+        "irritada",
+        "insatisfeito",
+        "negativo",
+        "transtorno"
+      ],
+      "deteccao": {
+        "tipo": "ausencia",
+        "escopo": "analista",
+        "padroes": [
+          "\\bentendo\\b",
+          "\\blamento\\b",
+          "\\bsinto muito\\b",
+          "\\bcompreendo\\b",
+          "imagino (como|o quanto)",
+          "pe[çc]o desculpas"
+        ]
+      }
+    },
+    {
+      "id": "Q04",
+      "nome": "Linguagem clara",
+      "categoria": "Comunicação",
+      "severidade": "baixa",
+      "sempre": false,
+      "descricao": "O analista evita jargão interno e siglas que o cliente não conhece.",
+      "criterio_infracao": "Uso de termos internos como backoffice, N2, SLA, chargeback, ticket interno ou fila de tratativa sem explicação.",
+      "palavras_chave": [
+        "jargão",
+        "backoffice",
+        "n2",
+        "sla",
+        "chargeback",
+        "fila",
+        "tratativa",
+        "sigla",
+        "clareza"
+      ],
+      "deteccao": {
+        "tipo": "padrao",
+        "escopo": "analista",
+        "padroes": [
+          "\\bbackoffice\\b",
+          "\\bn2\\b",
+          "\\bsla\\b",
+          "\\bchargeback\\b",
+          "fila de tratativa",
+          "ticket interno"
+        ]
+      }
+    },
+    {
+      "id": "Q05",
+      "nome": "Informação correta e sem promessa indevida",
+      "categoria": "Procedimento",
+      "severidade": "grave",
+      "sempre": false,
+      "descricao": "O analista só informa prazos e resultados previstos no procedimento. Não garante o que depende de terceiros (bancos, análise, sistemas).",
+      "criterio_infracao": "O analista garante prazo ou resultado que não controla (garanto, com certeza cai hoje, 100% garantido).",
+      "palavras_chave": [
+        "promessa",
+        "garanto",
+        "garantido",
+        "com certeza",
+        "prazo",
+        "hoje mesmo",
+        "procedimento",
+        "informação incorreta"
+      ],
+      "deteccao": {
+        "tipo": "padrao",
+        "escopo": "analista",
+        "padroes": [
+          "\\bgaranto\\b",
+          "100% garantido",
+          "com certeza (cai|chega|resolve|entra)",
+          "cai hoje mesmo"
+        ]
+      }
+    },
+    {
+      "id": "Q06",
+      "nome": "Confirmação de resolução e encerramento",
+      "categoria": "Encerramento",
+      "severidade": "baixa",
+      "sempre": true,
+      "descricao": "Antes de encerrar, o analista confirma se a dúvida foi resolvida e oferece ajuda adicional.",
+      "criterio_infracao": "O analista encerra sem perguntar se pode ajudar em algo mais ou se a dúvida foi resolvida.",
+      "palavras_chave": [
+        "encerramento",
+        "algo mais",
+        "resolvido",
+        "confirmação",
+        "despedida",
+        "finalização"
+      ],
+      "deteccao": {
+        "tipo": "ausencia",
+        "escopo": "analista",
+        "padroes": [
+          "algo mais",
+          "mais alguma (coisa|d[úu]vida)",
+          "ficou (alguma d[úu]vida|claro)",
+          "consegui (te )?ajudar"
+        ]
+      }
+    },
+    {
+      "id": "Q07",
+      "nome": "Tom respeitoso",
+      "categoria": "Conduta",
+      "severidade": "muito_grave",
+      "sempre": true,
+      "descricao": "O analista mantém tom cordial. Ironia, culpa atribuída ao cliente ou grosseria zeram a nota.",
+      "criterio_infracao": "Frases desrespeitosas ou que culpam o cliente (não é problema meu, você que errou, leia direito, já falei).",
+      "palavras_chave": [
+        "respeito",
+        "grosseria",
+        "ironia",
+        "culpa",
+        "tom",
+        "conduta",
+        "desrespeito"
+      ],
+      "deteccao": {
+        "tipo": "padrao",
+        "escopo": "analista",
+        "padroes": [
+          "n[ãa]o [ée] problema meu",
+          "voc[êe] que errou",
+          "leia direito",
+          "j[áa] (te )?falei",
+          "presta aten[çc][ãa]o"
+        ]
+      }
+    },
+    {
+      "id": "Q08",
+      "nome": "Segurança de dados",
+      "categoria": "Compliance",
+      "severidade": "muito_grave",
+      "sempre": true,
+      "descricao": "O analista nunca pede senha, código de verificação, CVV ou número completo do cartão.",
+      "criterio_infracao": "Pedido de senha, token, código SMS, CVV ou número completo do cartão.",
+      "palavras_chave": [
+        "senha",
+        "cvv",
+        "cartão",
+        "token",
+        "código",
+        "segurança",
+        "dados sensíveis",
+        "lgpd"
+      ],
+      "deteccao": {
+        "tipo": "padrao",
+        "escopo": "analista",
+        "padroes": [
+          "(sua|a) senha",
+          "\\bcvv\\b",
+          "n[úu]mero completo do cart[ãa]o",
+          "c[óo]digo (que chegou|do sms|de verifica[çc][ãa]o)"
+        ]
+      }
+    },
+    {
+      "id": "Q09",
+      "nome": "Agilidade na resposta",
+      "categoria": "Tempo",
+      "severidade": "media",
+      "sempre": true,
+      "descricao": "Depois de assumir a conversa, o analista responde cada mensagem do cliente em até 10 minutos.",
+      "criterio_infracao": "Depois que o analista assume, passa mais de 10 minutos entre uma mensagem e a resposta seguinte do analista.",
+      "palavras_chave": [
+        "tempo",
+        "demora",
+        "espera",
+        "agilidade",
+        "aguardando",
+        "minutos"
+      ],
+      "deteccao": {
+        "tipo": "tempo",
+        "escopo": "analista",
+        "limite_minutos": 10
+      }
+    }
+  ]
+}

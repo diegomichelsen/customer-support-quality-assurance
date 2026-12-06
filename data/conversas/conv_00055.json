@@ -1,0 +1,117 @@
+{
+  "id": "conv_00055",
+  "brand_id": "brand_alpha",
+  "channel": "whatsapp",
+  "status": "closed",
+  "created_at": "2026-11-03T07:59:00Z",
+  "closed_at": "2026-11-03T08:24:10Z",
+  "customer": {
+    "id": "cust_09235",
+    "name": "Felipe Esteves",
+    "email": "felipe@example.com"
+  },
+  "assignee": {
+    "id": "agent_02",
+    "name": "Bruno Tavares"
+  },
+  "messages": [
+    {
+      "id": "conv_00055_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-03T07:59:40Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_09235",
+      "body": "Fui cobrado duas vezes na mesma compra e quero o estorno. Isso é um absurdo!",
+      "created_at": "2026-11-03T08:00:41Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-03T08:02:12Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Cobranças duplicadas podem ser uma pré-autorização que é desfeita automaticamente.",
+      "created_at": "2026-11-03T08:06:08Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_09235",
+      "body": "Já tentei isso e não resolveu. Quero falar com uma pessoa agora.",
+      "created_at": "2026-11-03T08:09:48Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-03T08:12:22Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Olá, Felipe! Aqui é Bruno, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-03T08:15:40Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Confirmei a cobrança em duplicidade e já abri o pedido de estorno. O valor volta para a sua fatura em até 2 ciclos, conforme o prazo do banco emissor.",
+      "created_at": "2026-11-03T08:18:21Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_09235",
+      "body": "Perfeito, obrigada!",
+      "created_at": "2026-11-03T08:20:40Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00055_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-03T08:24:10Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}
