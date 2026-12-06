@@ -172,6 +172,7 @@ def test_pipeline_gera_excel_json_e_painel(tmp_path, monkeypatch):
     gerar_dados.gerar(15, seed=3, pasta=tmp_path / "conv", gabarito=tmp_path / "gab.json")
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "index.html").write_text("<html><!--DATA_START--><!--DATA_END--></html>", encoding="utf-8")
+    (tmp_path / "docs" / "simulador.html").write_text("<html><!--SIM_START--><!--SIM_END--></html>", encoding="utf-8")
     monkeypatch.setenv("FONTE_CONVERSAS", str(tmp_path / "conv"))
     monkeypatch.setenv("PASTA_SAIDA", str(tmp_path / "out"))
     monkeypatch.setenv("PASTA_PAINEL", str(tmp_path / "docs"))
@@ -180,6 +181,9 @@ def test_pipeline_gera_excel_json_e_painel(tmp_path, monkeypatch):
     assert (tmp_path / "out" / "auditoria.xlsx").exists()
     assert json.loads((tmp_path / "docs" / "resultado.json").read_text(encoding="utf-8"))["kpis"] == payload["kpis"]
     assert '"kpis"' in (tmp_path / "docs" / "index.html").read_text(encoding="utf-8")
+    sim = (tmp_path / "docs" / "simulador.html").read_text(encoding="utf-8")
+    dados = json.loads(sim.split('<script id="sim" type="application/json">')[1].split("</script>")[0])
+    assert len(dados["conversas"]) == 15 and len(dados["esperado"]) == 15 and dados["regras"]["pesos"]["muito_grave"] == 10
     assert {e["etapa"] for e in payload["etapas"]} >= {"ingestao", "triagem_rag_auditoria", "score", "entrega"}
 
 

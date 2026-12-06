@@ -3,7 +3,7 @@
 [![Auditoria](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml)
 [![Testes](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/tests.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-38%20passando-2ea44f)
+![Testes](https://img.shields.io/badge/testes-39%20passando-2ea44f)
 ![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
@@ -14,7 +14,11 @@
 
 ![Demonstração](docs/demo.gif)
 
-### 👉 [Abrir o painel ao vivo](https://diegomichelsen.github.io/customer-support-quality-assurance/)
+### 👉 [Abrir o painel ao vivo](https://diegomichelsen.github.io/customer-support-quality-assurance/) · 🧪 [Rodar no simulador](https://diegomichelsen.github.io/customer-support-quality-assurance/simulador.html)
+
+**Simulador interativo:** escolha uma conversa, edite as falas ou plante uma infração (pedir senha, prometer prazo, jargão, demora…) e rode a auditoria passo a passo: validação → triagem → RAG → agente auditor → nota → score do analista. Também roda o lote inteiro e confere, conversa a conversa, que o resultado é igual ao do pipeline em Python. Funciona offline, direto no navegador.
+
+![Simulador](docs/simulador.gif)
 
 > **Dados 100% fictícios.** Conversas, clientes e analistas são gerados por `src/gerar_dados.py`. Veja [Do demo à produção](#do-demo-à-produção).
 
@@ -24,6 +28,7 @@
 - [Arquitetura](#arquitetura)
 - [Regras de negócio](#regras-de-negócio)
 - [Qualidade e confiabilidade](#qualidade-e-confiabilidade)
+- [Simulador](#simulador)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Rodando na sua máquina](#rodando-na-sua-máquina)
 - [Configuração](#configuração)
@@ -108,13 +113,26 @@ flowchart LR
 
 ## Qualidade e confiabilidade
 
-- **38 testes** (pytest): cada faixa de desconto, deduplicação por regra, cada regra detectando sua infração, empatia condicional, tempo de resposta, bot/IA fora da auditoria, RAG (fixas + relevância), triagem, média por analista, validação de entrada, acerto de 100% contra o gabarito plantado, pipeline ponta a ponta e o encadeamento da API como o n8n faz.
+- **39 testes** (pytest): cada faixa de desconto, deduplicação por regra, cada regra detectando sua infração, empatia condicional, tempo de resposta, bot/IA fora da auditoria, RAG (fixas + relevância), triagem, média por analista, validação de entrada, acerto de 100% contra o gabarito plantado, pipeline ponta a ponta, o encadeamento da API como o n8n faz e a paridade do motor JavaScript do simulador com o Python (80 conversas, roda com Node).
 - **CI antes da execução**: no workflow diário, o pytest é gate; se falhar, nada é publicado.
 - **Validação de entrada**: conversas sem analista, sem mensagens do analista, com `author_type` desconhecido ou mensagens sem texto/horário são descartadas e logadas.
 - **Reprodutível**: dados gerados com seed fixa; `data/gabarito.json` guarda as infrações plantadas.
 - **Sem credenciais no código**: tudo por variável de ambiente; `.env` no `.gitignore`.
 - **Degradação segura**: sem `ANTHROPIC_API_KEY` roda em modo simulado; se a chamada ao Claude falhar, aquela conversa cai para o modo simulado e o job continua. Slack sem webhook vira alerta simulado.
 - **Testado com Docker**: `docker compose up` sobe API e n8n, importa os dois workflows e ambos executam com sucesso (60 conversas auditadas pelo n8n).
+
+## Simulador
+
+`docs/simulador.html` roda a auditoria inteira no navegador, sem servidor, com as conversas e a base de regras embutidas pelo pipeline:
+
+| Ação | O que acontece |
+|---|---|
+| Escolher conversa | Carrega a transcrição (cliente, bot, IA, analista) com as falas editáveis |
+| ▶ Auditar passo a passo | Anima as 6 etapas: validação, triagem (sentimento por turno), RAG (relevância BM25 de cada regra e por que entrou ou ficou de fora), auditor (regra a regra, com evidência e turno destacado), nota (a conta do desconto) e score do analista (antes e depois) |
+| Plantar infração | Insere uma falha típica na conversa para ver o auditor pegando |
+| ⏭ Rodar lote completo | Audita as 60 conversas (com suas edições), mostra KPIs, ranking e tabela filtrável e compara com o resultado do Python |
+
+O motor (`docs/motor.js`) é uma tradução fiel de `src/triagem.py`, `src/rag.py` e `src/auditor.py` no modo simulado. `tests/test_motor_js.py` roda os dois sobre 80 conversas e exige resultado idêntico. Abra com duplo clique ou use `?c=conv_00017` na URL para abrir uma conversa específica.
 
 ## Estrutura do repositório
 
@@ -132,7 +150,7 @@ flowchart LR
 │   ├── conversas/            # 60 conversas fictícias (schema/conversation.schema.json)
 │   └── gabarito.json         # infrações plantadas, para medir o auditor
 ├── n8n/workflows/            # workflows importados no docker compose up
-├── docs/                     # GitHub Pages: index.html · resultado.json · demo.gif · especificação
+├── docs/                     # GitHub Pages: index.html (painel) · simulador.html + motor.js · resultado.json · GIFs · especificação
 ├── schema/                   # contrato JSON da conversa
 ├── scripts/                  # importação para PostgreSQL/Supabase (opcional)
 ├── tests/                    # pytest
@@ -168,7 +186,7 @@ python -m src.auditoria            # roda o pipeline
 pytest -q                          # testes
 ```
 
-Depois abra `docs/index.html` com duplo clique (o JSON vai embutido) ou `output/auditoria.xlsx`.
+Depois abra `docs/index.html` (painel) ou `docs/simulador.html` (simulador) com duplo clique (os dados vão embutidos), ou `output/auditoria.xlsx`.
 
 **Com IA de verdade:** defina `ANTHROPIC_API_KEY` no `.env` (ou rode `ant auth login`). Triagem e auditor passam a usar o Claude (`claude-opus-5-5` por padrão) com saída estruturada e fallback no servidor em caso de recusa. O painel mostra o modo usado.
 
@@ -210,6 +228,7 @@ Depois abra `docs/index.html` com duplo clique (o JSON vai embutido) ou `output/
 - [x] Ingestão, triagem, RAG, agente auditor, nota e score por analista
 - [x] API por etapas e workflows n8n importados no Docker
 - [x] Painel, Excel, alerta, logs e CI diário
+- [x] Simulador interativo no navegador (passo a passo e lote)
 - [ ] Pilar de Compliance separado do de Qualidade (nota geral = média dos dois)
 - [ ] Auditar também as respostas do bot e da IA
 - [ ] Contestação do analista com revisão humana abaixo de 60% de confiança
