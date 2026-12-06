@@ -12,13 +12,11 @@
 
 **PT-BR:** Automação da monitoria de qualidade: cada conversa passa por triagem (intenção, case, sentimento), recupera as regras de qualidade aplicáveis (RAG) e é auditada por um agente que aponta infrações com evidência. A nota começa em 10 e perde 1, 2, 3 ou 10 pontos por severidade. O score do analista é a média das notas.
 
-![Demonstração](docs/demo.gif)
+![Demonstração: simulador rodando a auditoria passo a passo e o lote completo](docs/demo.gif)
 
 ### 👉 [Abrir o painel ao vivo](https://diegomichelsen.github.io/customer-support-quality-assurance/) · 🧪 [Rodar no simulador](https://diegomichelsen.github.io/customer-support-quality-assurance/simulador.html)
 
 **Simulador interativo:** escolha uma conversa, edite as falas ou plante uma infração (pedir senha, prometer prazo, jargão, demora…) e rode a auditoria passo a passo: validação → triagem → RAG → agente auditor → nota → score do analista. Também roda o lote inteiro e confere, conversa a conversa, que o resultado é igual ao do pipeline em Python. Funciona offline, direto no navegador.
-
-![Simulador](docs/simulador.gif)
 
 > **Dados 100% fictícios.** Conversas, clientes e analistas são gerados por `src/gerar_dados.py`. Veja [Do demo à produção](#do-demo-à-produção).
 
@@ -28,7 +26,7 @@
 - [Arquitetura](#arquitetura)
 - [Regras de negócio](#regras-de-negócio)
 - [Qualidade e confiabilidade](#qualidade-e-confiabilidade)
-- [Simulador](#simulador)
+- [Painel](#painel) e [Simulador](#simulador)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Rodando na sua máquina](#rodando-na-sua-máquina)
 - [Configuração](#configuração)
@@ -121,6 +119,12 @@ flowchart LR
 - **Degradação segura**: sem `ANTHROPIC_API_KEY` roda em modo simulado; se a chamada ao Claude falhar, aquela conversa cai para o modo simulado e o job continua. Slack sem webhook vira alerta simulado.
 - **Testado com Docker**: `docker compose up` sobe API e n8n, importa os dois workflows e ambos executam com sucesso (60 conversas auditadas pelo n8n).
 
+## Painel
+
+`docs/index.html` mostra o resultado da última execução: KPIs, score por analista, distribuição por severidade e regra, fontes e entregas, tabela filtrável e log. O botão ▶ Executar agora reproduz o log real da execução.
+
+![Painel](docs/painel.gif)
+
 ## Simulador
 
 `docs/simulador.html` roda a auditoria inteira no navegador, sem servidor, com as conversas e a base de regras embutidas pelo pipeline:
@@ -150,7 +154,7 @@ O motor (`docs/motor.js`) é uma tradução fiel de `src/triagem.py`, `src/rag.p
 │   ├── conversas/            # 60 conversas fictícias (schema/conversation.schema.json)
 │   └── gabarito.json         # infrações plantadas, para medir o auditor
 ├── n8n/workflows/            # workflows importados no docker compose up
-├── docs/                     # GitHub Pages: index.html (painel) · simulador.html + motor.js · resultado.json · GIFs · especificação
+├── docs/                     # GitHub Pages: index.html (painel) · simulador.html + motor.js · resultado.json · demo.gif (simulador) · painel.gif · especificação
 ├── schema/                   # contrato JSON da conversa
 ├── scripts/                  # importação para PostgreSQL/Supabase (opcional)
 ├── tests/                    # pytest
