@@ -1,0 +1,53 @@
+# Auditoria diária: testes (gate) → pipeline → publica o painel no GitHub Pages (main:/docs).
+name: Auditoria de atendimento
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 10:00 UTC = 07:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auditoria
+  cancel-in-progress: false
+
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    env:
+      AMBIENTE: github-actions
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # opcional: sem o segredo roda em modo simulado
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}   # opcional: sem o segredo o alerta é simulado
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Testes (gate)
+        run: pytest -q
+
+      - name: Executar auditoria
+        run: python -m src.auditoria
+
+      - name: Publicar relatório e log
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria
+          path: |
+            output/auditoria.xlsx
+            output/execucao.log
+
+      - name: Atualizar painel
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/resultado.json docs/index.html
+          git diff --cached --quiet || (git commit -m "chore: resultado da auditoria diária" && git push)

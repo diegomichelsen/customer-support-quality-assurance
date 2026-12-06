@@ -1,13 +1,15 @@
 # API
-fastapi
-uvicorn[standard]
+fastapi>=0.110
+uvicorn[standard]>=0.29
 
-# Banco de dados (PostgreSQL / Supabase)
-psycopg[binary]
+# Auditoria
+openpyxl>=3.1          # relatório Excel
+anthropic>=1.0         # agente auditor e triagem com Claude (opcional: sem chave roda em modo simulado)
 
-# Leitura do arquivo .env
-python-dotenv
+# Banco de dados (opcional: PostgreSQL / Supabase)
+psycopg[binary]>=3.1
+python-dotenv>=1.0
 
-# Testes (TestClient do FastAPI depende do httpx)
-pytest
-httpx
+# Testes
+pytest>=8.0
+httpx>=0.27

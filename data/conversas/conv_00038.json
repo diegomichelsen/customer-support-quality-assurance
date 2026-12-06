@@ -1,0 +1,117 @@
+{
+  "id": "conv_00038",
+  "brand_id": "brand_beta",
+  "channel": "chat",
+  "status": "closed",
+  "created_at": "2026-11-14T13:10:00Z",
+  "closed_at": "2026-11-14T13:34:07Z",
+  "customer": {
+    "id": "cust_00843",
+    "name": "Gabriela Esteves",
+    "email": "gabriela@example.com"
+  },
+  "assignee": {
+    "id": "agent_01",
+    "name": "Ana Ribeiro"
+  },
+  "messages": [
+    {
+      "id": "conv_00038_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-14T13:10:22Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_00843",
+      "body": "Esqueci minha senha e o e-mail de recuperação não chega. Péssimo atendimento até agora.",
+      "created_at": "2026-11-14T13:13:16Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-14T13:14:51Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Você pode redefinir a senha em Entrar > Esqueci minha senha.",
+      "created_at": "2026-11-14T13:18:14Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_00843",
+      "body": "Já tentei isso e não resolveu. Quero falar com uma pessoa agora.",
+      "created_at": "2026-11-14T13:21:21Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-14T13:23:09Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_01",
+      "body": "Olá, Gabriela! Aqui é Ana, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-14T13:24:26Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_01",
+      "body": "Entendo a sua frustração, Gabriela, e sinto muito pelo transtorno. reenviei o link de recuperação para o e-mail cadastrado. Confira também a caixa de spam. O link vale por 30 minutos.",
+      "created_at": "2026-11-14T13:31:02Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_00843",
+      "body": "Certo, vou aguardar.",
+      "created_at": "2026-11-14T13:32:16Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00038_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_01",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-14T13:34:07Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

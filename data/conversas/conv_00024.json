@@ -1,0 +1,135 @@
+{
+  "id": "conv_00024",
+  "brand_id": "brand_beta",
+  "channel": "whatsapp",
+  "status": "closed",
+  "created_at": "2026-11-12T01:57:00Z",
+  "closed_at": "2026-11-12T02:25:18Z",
+  "customer": {
+    "id": "cust_01167",
+    "name": "Hugo Barros",
+    "email": "hugo@example.com"
+  },
+  "assignee": {
+    "id": "agent_03",
+    "name": "Carla Menezes"
+  },
+  "messages": [
+    {
+      "id": "conv_00024_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-12T01:57:52Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_01167",
+      "body": "Pedi um saque de R$ 350 ontem e até agora não caiu na minha conta. Péssimo atendimento até agora.",
+      "created_at": "2026-11-12T02:01:01Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-12T02:04:05Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Saques são processados em até 1 dia útil. Você pode acompanhar em Carteira > Histórico.",
+      "created_at": "2026-11-12T02:07:08Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_01167",
+      "body": "Já tentei isso e não resolveu. Quero falar com uma pessoa agora.",
+      "created_at": "2026-11-12T02:08:18Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-12T02:11:08Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_03",
+      "body": "Olá, Hugo! Aqui é Carla, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-12T02:12:27Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_03",
+      "body": "Pode me explicar novamente o que aconteceu?",
+      "created_at": "2026-11-12T02:14:05Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_01167",
+      "body": "Como eu disse antes: Pedi um saque de R$ 350 ontem e até agora não caiu na minha conta.",
+      "created_at": "2026-11-12T02:17:52Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_03",
+      "body": "Verifiquei aqui e o seu saque de R$ 350 está em processamento no banco. O prazo é de até 1 dia útil, então deve ser concluído até amanhã.",
+      "created_at": "2026-11-12T02:20:44Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_11",
+      "sequence": 11,
+      "author_type": "customer",
+      "author_id": "cust_01167",
+      "body": "Perfeito, obrigada!",
+      "created_at": "2026-11-12T02:22:20Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00024_msg_12",
+      "sequence": 12,
+      "author_type": "human_agent",
+      "author_id": "agent_03",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-12T02:25:18Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

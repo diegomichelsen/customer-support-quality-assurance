@@ -1,0 +1,135 @@
+{
+  "id": "conv_00014",
+  "brand_id": "brand_gamma",
+  "channel": "whatsapp",
+  "status": "closed",
+  "created_at": "2026-11-14T12:23:00Z",
+  "closed_at": "2026-11-14T12:54:55Z",
+  "customer": {
+    "id": "cust_04979",
+    "name": "Ana Barros",
+    "email": "ana@example.com"
+  },
+  "assignee": {
+    "id": "agent_04",
+    "name": "Eduardo Lima"
+  },
+  "messages": [
+    {
+      "id": "conv_00014_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-14T12:23:32Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Não consigo concluir a validação do meu cadastro, o documento sempre é recusado.",
+      "created_at": "2026-11-14T12:25:02Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-14T12:27:52Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Para validar o cadastro, envie uma foto nítida do documento, sem reflexos.",
+      "created_at": "2026-11-14T12:31:49Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Prefiro falar com um atendente, por favor.",
+      "created_at": "2026-11-14T12:35:39Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-14T12:39:26Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "Vou verificar a sua solicitação.",
+      "created_at": "2026-11-14T12:41:36Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "Pode me explicar novamente o que aconteceu?",
+      "created_at": "2026-11-14T12:43:18Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Como eu disse antes: Não consigo concluir a validação do meu cadastro, o documento sempre é recusado.",
+      "created_at": "2026-11-14T12:45:23Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "A foto do documento chegou cortada nas bordas. Pode enviar uma nova foto mostrando o documento inteiro, em local iluminado? Assim a validação é refeita.",
+      "created_at": "2026-11-14T12:49:41Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_11",
+      "sequence": 11,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Certo, vou aguardar.",
+      "created_at": "2026-11-14T12:53:13Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00014_msg_12",
+      "sequence": 12,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-14T12:54:55Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

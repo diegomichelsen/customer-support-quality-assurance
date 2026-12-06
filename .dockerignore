@@ -21,8 +21,7 @@
 # Partes do projeto que a API não usa em execução
 tests/
 docs/
-dashboard/
-data/
+output/
 scripts/
 
 # Arquivos de build e documentação

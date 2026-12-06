@@ -1,0 +1,117 @@
+{
+  "id": "conv_00047",
+  "brand_id": "brand_gamma",
+  "channel": "whatsapp",
+  "status": "closed",
+  "created_at": "2026-11-19T00:47:00Z",
+  "closed_at": "2026-11-19T01:09:22Z",
+  "customer": {
+    "id": "cust_03863",
+    "name": "Felipe Henriques",
+    "email": "felipe@example.com"
+  },
+  "assignee": {
+    "id": "agent_02",
+    "name": "Bruno Tavares"
+  },
+  "messages": [
+    {
+      "id": "conv_00047_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-19T00:47:08Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_03863",
+      "body": "Não consigo concluir a validação do meu cadastro, o documento sempre é recusado.",
+      "created_at": "2026-11-19T00:48:10Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-19T00:50:28Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Para validar o cadastro, envie uma foto nítida do documento, sem reflexos.",
+      "created_at": "2026-11-19T00:52:26Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_03863",
+      "body": "Prefiro falar com um atendente, por favor.",
+      "created_at": "2026-11-19T00:54:19Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-19T00:56:49Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Olá, Felipe! Aqui é Bruno, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-19T00:58:33Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "A foto do documento chegou cortada nas bordas. Pode enviar uma nova foto mostrando o documento inteiro, em local iluminado? Assim a validação é refeita.",
+      "created_at": "2026-11-19T01:05:26Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_03863",
+      "body": "Perfeito, obrigada!",
+      "created_at": "2026-11-19T01:07:34Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00047_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_02",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-19T01:09:22Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

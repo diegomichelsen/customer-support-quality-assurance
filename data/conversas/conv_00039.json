@@ -1,0 +1,117 @@
+{
+  "id": "conv_00039",
+  "brand_id": "brand_beta",
+  "channel": "whatsapp",
+  "status": "closed",
+  "created_at": "2026-11-11T05:58:00Z",
+  "closed_at": "2026-11-11T06:24:41Z",
+  "customer": {
+    "id": "cust_08692",
+    "name": "Bruno Gomes",
+    "email": "bruno@example.com"
+  },
+  "assignee": {
+    "id": "agent_01",
+    "name": "Ana Ribeiro"
+  },
+  "messages": [
+    {
+      "id": "conv_00039_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-11T05:58:05Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_08692",
+      "body": "Fiz um depósito via Pix há 2 horas e o saldo não atualizou. Já estou frustrada com isso.",
+      "created_at": "2026-11-11T06:01:01Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-11T06:03:04Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Depósitos via Pix costumam cair em poucos minutos. Confira se a chave usada está correta.",
+      "created_at": "2026-11-11T06:05:13Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_08692",
+      "body": "Já tentei isso e não resolveu. Quero falar com uma pessoa agora.",
+      "created_at": "2026-11-11T06:06:23Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-11T06:09:11Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_01",
+      "body": "Olá, Bruno! Aqui é Ana, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-11T06:11:50Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_01",
+      "body": "Entendo a sua frustração, Bruno, e sinto muito pelo transtorno. localizei o seu Pix, ele está aguardando confirmação do banco de origem. Assim que confirmar, o saldo atualiza sozinho e você recebe uma notificação.",
+      "created_at": "2026-11-11T06:17:53Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_08692",
+      "body": "Certo, vou aguardar.",
+      "created_at": "2026-11-11T06:21:36Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00039_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_01",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-11T06:24:41Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

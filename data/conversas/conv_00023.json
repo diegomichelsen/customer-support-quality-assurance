@@ -1,0 +1,135 @@
+{
+  "id": "conv_00023",
+  "brand_id": "brand_alpha",
+  "channel": "chat",
+  "status": "closed",
+  "created_at": "2026-11-05T08:02:00Z",
+  "closed_at": "2026-11-05T08:53:47Z",
+  "customer": {
+    "id": "cust_04979",
+    "name": "João Duarte",
+    "email": "joão@example.com"
+  },
+  "assignee": {
+    "id": "agent_04",
+    "name": "Eduardo Lima"
+  },
+  "messages": [
+    {
+      "id": "conv_00023_msg_01",
+      "sequence": 1,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Olá! Sou o assistente virtual. Sobre o que você quer falar hoje?",
+      "created_at": "2026-11-05T08:02:58Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_02",
+      "sequence": 2,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Esqueci minha senha e o e-mail de recuperação não chega. Estou muito irritado com essa demora.",
+      "created_at": "2026-11-05T08:04:26Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_03",
+      "sequence": 3,
+      "author_type": "bot",
+      "author_id": "bot_boas_vindas",
+      "body": "Entendi. Vou te encaminhar para a nossa assistente de IA.",
+      "created_at": "2026-11-05T08:07:45Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_04",
+      "sequence": 4,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Você pode redefinir a senha em Entrar > Esqueci minha senha.",
+      "created_at": "2026-11-05T08:10:40Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_05",
+      "sequence": 5,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Já tentei isso e não resolveu. Quero falar com uma pessoa agora.",
+      "created_at": "2026-11-05T08:14:17Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_06",
+      "sequence": 6,
+      "author_type": "ai_agent",
+      "author_id": "ia_assistente",
+      "body": "Certo! Estou transferindo você para um especialista.",
+      "created_at": "2026-11-05T08:17:44Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_07",
+      "sequence": 7,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "Olá, João! Aqui é Eduardo, vou cuidar do seu atendimento.",
+      "created_at": "2026-11-05T08:21:03Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_08",
+      "sequence": 8,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "Pode me explicar novamente o que aconteceu?",
+      "created_at": "2026-11-05T08:22:39Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_09",
+      "sequence": 9,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Como eu disse antes: Esqueci minha senha e o e-mail de recuperação não chega.",
+      "created_at": "2026-11-05T08:24:18Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_10",
+      "sequence": 10,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "Entendo a sua frustração, João, e sinto muito pelo transtorno. reenviei o link de recuperação para o e-mail cadastrado. Confira também a caixa de spam. O link vale por 30 minutos. O caso foi para o backoffice e está na fila de tratativa do N2. Mas eu garanto que com certeza cai hoje mesmo.",
+      "created_at": "2026-11-05T08:48:21Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_11",
+      "sequence": 11,
+      "author_type": "customer",
+      "author_id": "cust_04979",
+      "body": "Perfeito, obrigada!",
+      "created_at": "2026-11-05T08:51:00Z",
+      "attachments": []
+    },
+    {
+      "id": "conv_00023_msg_12",
+      "sequence": 12,
+      "author_type": "human_agent",
+      "author_id": "agent_04",
+      "body": "Posso ajudar em algo mais?",
+      "created_at": "2026-11-05T08:53:47Z",
+      "attachments": []
+    }
+  ],
+  "source": {
+    "type": "synthetic",
+    "metadata_origin": "synthetic",
+    "original_reference": null,
+    "synthetic_fields": [
+      "*"
+    ]
+  }
+}

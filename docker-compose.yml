@@ -1,26 +1,55 @@
+# Sobe a stack completa: API da auditoria + n8n com os workflows já importados.
+#   docker compose up --build        → API em http://localhost:8000/docs · n8n em http://localhost:5678
 services:
   api:
-    build:
-      context: .            # Raiz do projeto: o Dockerfile enxerga src/ e requirements.txt
-      dockerfile: Dockerfile
-    container_name: ai-support-api
+    build: .
+    container_name: auditoria-api
     ports:
       - "8000:8000"
     env_file:
-      - .env                # Variáveis privadas (veja .env.example)
+      - path: .env               # opcional: ANTHROPIC_API_KEY, SLACK_WEBHOOK_URL, DATABASE_URL (veja .env.example)
+        required: false
+    environment:
+      - AMBIENTE=docker
+    volumes:
+      - ./data:/app/data         # conversas e base de regras (RAG)
+      - ./docs:/app/docs         # painel e resultado.json atualizados a cada execução
+      - ./output:/app/output     # Excel e execucao.log
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 
+  # Importa os workflows de n8n/workflows a cada subida (sobrescreve os de mesmo id).
+  n8n-import:
+    image: n8nio/n8n:stable
+    container_name: auditoria-n8n-import
+    entrypoint: /bin/sh
+    command: -c "n8n import:workflow --separate --input=/workflows"
+    environment:
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/workflows:ro
+
   n8n:
-    image: docker.n8n.io/n8nio/n8n:stable
-    container_name: ai-support-n8n
+    image: n8nio/n8n:stable
+    container_name: auditoria-n8n
     ports:
-      - "127.0.0.1:5678:5678"   # Exposto apenas na sua máquina
+      - "127.0.0.1:5678:5678"    # exposto apenas na sua máquina
     environment:
       - GENERIC_TIMEZONE=America/Sao_Paulo
       - TZ=America/Sao_Paulo
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
     volumes:
       - n8n_data:/home/node/.n8n
+    depends_on:
+      api:
+        condition: service_healthy
+      n8n-import:
+        condition: service_completed_successfully
     restart: unless-stopped
 
 volumes:
