@@ -1,10 +1,10 @@
 {
   "meta": {
-    "gerado_em": "2026-12-06T19:38:17Z",
+    "gerado_em": "2026-12-07T23:32:48Z",
     "versao": "1.0.0",
-    "ambiente": "local",
-    "python": "3.13.18",
-    "duracao_s": 0.127,
+    "ambiente": "github-actions",
+    "python": "3.12.16",
+    "duracao_s": 0.091,
     "parametros": {
       "fonte_conversas": "data/conversas",
       "regras": "data/regras_qualidade.json",
@@ -13,7 +13,7 @@
       "rag_top_k": 3,
       "rag_limiar": 4.0,
       "slack_webhook": "simulado",
-      "ambiente": "local",
+      "ambiente": "github-actions",
       "modo_ia": "simulado",
       "modelo_ia": null
     }
@@ -225,19 +225,19 @@
   "etapas": [
     {
       "etapa": "ingestao",
-      "ms": 2.8
+      "ms": 3.5
     },
     {
       "etapa": "triagem_rag_auditoria",
-      "ms": 35.0
+      "ms": 25.2
     },
     {
       "etapa": "score",
-      "ms": 0.2
+      "ms": 0.1
     },
     {
       "etapa": "entrega",
-      "ms": 88.5
+      "ms": 61.4
     }
   ],
   "auditorias": [
@@ -6565,13 +6565,13 @@
       "msg": "Auditoria v1.0.0 iniciada · modo simulado"
     },
     {
-      "t": 0.003,
+      "t": 0.004,
       "etapa": "ingestao",
       "nivel": "info",
       "msg": "60 conversas lidas · 60 válidas · 9 regras na base"
     },
     {
-      "t": 0.008,
+      "t": 0.009,
       "etapa": "triagem_rag_auditoria",
       "nivel": "alerta",
       "msg": "conv_00011 · Carla Menezes · nota 0 · infração muito grave"
@@ -6589,34 +6589,34 @@
       "msg": "conv_00019 · Carla Menezes · nota 0 · infração muito grave"
     },
     {
-      "t": 0.038,
+      "t": 0.029,
       "etapa": "triagem_rag_auditoria",
       "nivel": "info",
       "msg": "60 conversas triadas e auditadas · 432 regras consultadas via RAG (7.2 por conversa)"
     },
     {
-      "t": 0.038,
+      "t": 0.029,
       "etapa": "score",
       "nivel": "info",
       "msg": "Nota média 7.93 · 66 infrações · 5 analistas no ranking"
     },
     {
-      "t": 0.127,
+      "t": 0.09,
       "etapa": "entrega",
       "nivel": "info",
       "msg": "Entrega excel: gerado (output/auditoria.xlsx)"
     },
     {
-      "t": 0.127,
+      "t": 0.09,
       "etapa": "entrega",
       "nivel": "info",
       "msg": "Entrega slack: simulado (3 alerta(s) prontos; defina SLACK_WEBHOOK_URL para enviar)"
     },
     {
-      "t": 0.127,
+      "t": 0.09,
       "etapa": "fim",
       "nivel": "info",
-      "msg": "Concluída em 0.13s"
+      "msg": "Concluída em 0.09s"
     }
   ]
 }
