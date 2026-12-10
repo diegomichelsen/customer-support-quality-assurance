@@ -1,7 +1,7 @@
 # 🎧 Auditoria de Atendimento com IA (triagem + RAG + agente auditor)
 
 [![Auditoria](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml)
-[![Testes](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/tests.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/tests.yml)
+[![Testes](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Testes](https://img.shields.io/badge/testes-39%20passando-2ea44f)
 ![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
@@ -160,7 +160,7 @@ O motor (`docs/motor.js`) é uma tradução fiel de `src/triagem.py`, `src/rag.p
 ├── tests/                    # pytest
 ├── output/                   # gerado em runtime: auditoria.xlsx, execucao.log
 ├── docker-compose.yml · Dockerfile · requirements.txt · .env.example
-└── .github/workflows/        # auditoria.yml (diária) · tests.yml (push/PR)
+└── .github/workflows/        # auditoria.yml (diária) · testes.yml (push/PR)
 ```
 
 ## Rodando na sua máquina

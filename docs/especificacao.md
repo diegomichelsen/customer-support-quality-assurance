@@ -1,6 +1,6 @@
 # AI Support Intelligence
 
-[![Testes](https://github.com/diegomichelsen/ai-support-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/diegomichelsen/ai-support-intelligence/actions/workflows/tests.yml)
+[![Testes](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
