@@ -1,10 +1,10 @@
 {
   "meta": {
-    "gerado_em": "2026-12-11T03:00:41Z",
+    "gerado_em": "2026-12-12T03:01:12Z",
     "versao": "1.0.0",
     "ambiente": "github-actions",
     "python": "3.12.16",
-    "duracao_s": 0.14,
+    "duracao_s": 0.142,
     "parametros": {
       "fonte_conversas": "data/conversas",
       "regras": "data/regras_qualidade.json",
@@ -229,7 +229,7 @@
     },
     {
       "etapa": "triagem_rag_auditoria",
-      "ms": 38.5
+      "ms": 39.2
     },
     {
       "etapa": "score",
@@ -237,7 +237,7 @@
     },
     {
       "etapa": "entrega",
-      "ms": 95.4
+      "ms": 96.5
     }
   ],
   "auditorias": [
@@ -6589,31 +6589,31 @@
       "msg": "conv_00019 · Carla Menezes · nota 0 · infração muito grave"
     },
     {
-      "t": 0.044,
+      "t": 0.045,
       "etapa": "triagem_rag_auditoria",
       "nivel": "info",
       "msg": "60 conversas triadas e auditadas · 432 regras consultadas via RAG (7.2 por conversa)"
     },
     {
-      "t": 0.044,
+      "t": 0.045,
       "etapa": "score",
       "nivel": "info",
       "msg": "Nota média 7.93 · 66 infrações · 5 analistas no ranking"
     },
     {
-      "t": 0.14,
+      "t": 0.142,
       "etapa": "entrega",
       "nivel": "info",
       "msg": "Entrega excel: gerado (output/auditoria.xlsx)"
     },
     {
-      "t": 0.14,
+      "t": 0.142,
       "etapa": "entrega",
       "nivel": "info",
       "msg": "Entrega slack: simulado (3 alerta(s) prontos; defina SLACK_WEBHOOK_URL para enviar)"
     },
     {
-      "t": 0.14,
+      "t": 0.142,
       "etapa": "fim",
       "nivel": "info",
       "msg": "Concluída em 0.14s"
