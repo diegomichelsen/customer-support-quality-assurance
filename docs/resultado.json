@@ -1,6 +1,6 @@
 {
   "meta": {
-    "gerado_em": "2026-12-13T01:46:44Z",
+    "gerado_em": "2026-12-14T01:33:12Z",
     "versao": "1.0.0",
     "ambiente": "github-actions",
     "python": "3.12.16",
@@ -229,7 +229,7 @@
     },
     {
       "etapa": "triagem_rag_auditoria",
-      "ms": 27.6
+      "ms": 28.1
     },
     {
       "etapa": "score",
@@ -237,7 +237,7 @@
     },
     {
       "etapa": "entrega",
-      "ms": 70.5
+      "ms": 69.8
     }
   ],
   "auditorias": [
@@ -6577,7 +6577,7 @@
       "msg": "conv_00011 · Carla Menezes · nota 0 · infração muito grave"
     },
     {
-      "t": 0.013,
+      "t": 0.014,
       "etapa": "triagem_rag_auditoria",
       "nivel": "alerta",
       "msg": "conv_00017 · Eduardo Lima · nota 0 · infração muito grave"
@@ -6595,7 +6595,7 @@
       "msg": "60 conversas triadas e auditadas · 432 regras consultadas via RAG (7.2 por conversa)"
     },
     {
-      "t": 0.032,
+      "t": 0.033,
       "etapa": "score",
       "nivel": "info",
       "msg": "Nota média 7.93 · 66 infrações · 5 analistas no ranking"
@@ -6607,13 +6607,13 @@
       "msg": "Entrega excel: gerado (output/auditoria.xlsx)"
     },
     {
-      "t": 0.103,
+      "t": 0.102,
       "etapa": "entrega",
       "nivel": "info",
       "msg": "Entrega slack: simulado (3 alerta(s) prontos; defina SLACK_WEBHOOK_URL para enviar)"
     },
     {
-      "t": 0.103,
+      "t": 0.102,
       "etapa": "fim",
       "nivel": "info",
       "msg": "Concluída em 0.10s"
