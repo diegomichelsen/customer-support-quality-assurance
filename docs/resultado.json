@@ -1,10 +1,10 @@
 {
   "meta": {
-    "gerado_em": "2026-12-15T07:17:31Z",
+    "gerado_em": "2026-12-16T04:38:24Z",
     "versao": "1.0.0",
     "ambiente": "github-actions",
     "python": "3.12.16",
-    "duracao_s": 0.124,
+    "duracao_s": 0.107,
     "parametros": {
       "fonte_conversas": "data/conversas",
       "regras": "data/regras_qualidade.json",
@@ -225,11 +225,11 @@
   "etapas": [
     {
       "etapa": "ingestao",
-      "ms": 4.8
+      "ms": 4.5
     },
     {
       "etapa": "triagem_rag_auditoria",
-      "ms": 34.4
+      "ms": 28.5
     },
     {
       "etapa": "score",
@@ -237,7 +237,7 @@
     },
     {
       "etapa": "entrega",
-      "ms": 84.4
+      "ms": 73.7
     }
   ],
   "auditorias": [
@@ -6571,52 +6571,52 @@
       "msg": "60 conversas lidas · 60 válidas · 9 regras na base"
     },
     {
-      "t": 0.013,
+      "t": 0.011,
       "etapa": "triagem_rag_auditoria",
       "nivel": "alerta",
       "msg": "conv_00011 · Carla Menezes · nota 0 · infração muito grave"
     },
     {
-      "t": 0.016,
+      "t": 0.014,
       "etapa": "triagem_rag_auditoria",
       "nivel": "alerta",
       "msg": "conv_00017 · Eduardo Lima · nota 0 · infração muito grave"
     },
     {
-      "t": 0.017,
+      "t": 0.015,
       "etapa": "triagem_rag_auditoria",
       "nivel": "alerta",
       "msg": "conv_00019 · Carla Menezes · nota 0 · infração muito grave"
     },
     {
-      "t": 0.039,
+      "t": 0.033,
       "etapa": "triagem_rag_auditoria",
       "nivel": "info",
       "msg": "60 conversas triadas e auditadas · 432 regras consultadas via RAG (7.2 por conversa)"
     },
     {
-      "t": 0.04,
+      "t": 0.033,
       "etapa": "score",
       "nivel": "info",
       "msg": "Nota média 7.93 · 66 infrações · 5 analistas no ranking"
     },
     {
-      "t": 0.124,
+      "t": 0.107,
       "etapa": "entrega",
       "nivel": "info",
       "msg": "Entrega excel: gerado (output/auditoria.xlsx)"
     },
     {
-      "t": 0.124,
+      "t": 0.107,
       "etapa": "entrega",
       "nivel": "info",
       "msg": "Entrega slack: simulado (3 alerta(s) prontos; defina SLACK_WEBHOOK_URL para enviar)"
     },
     {
-      "t": 0.124,
+      "t": 0.107,
       "etapa": "fim",
       "nivel": "info",
-      "msg": "Concluída em 0.12s"
+      "msg": "Concluída em 0.11s"
     }
   ]
 }
