@@ -22,7 +22,8 @@
 tests/
 docs/
 output/
-scripts/
+scripts/*
+!scripts/entrada_docker.py
 
 # Arquivos de build e documentação
 **/Dockerfile*

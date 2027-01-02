@@ -84,6 +84,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 | [Especificação funcional](docs/especificacao.md) | requisitos e escopo completos |
 | [Contexto](docs/contexto.md) | o problema em detalhe e a visão geral (PT e EN) |
+| [Segurança](SECURITY.md) | como avisar uma falha e o que protege o projeto |
 | [Como contribuir](CONTRIBUTING.md) | ambiente, verificações e padrão de commits |
 | [Changelog](CHANGELOG.md) | histórico de mudanças |
 
