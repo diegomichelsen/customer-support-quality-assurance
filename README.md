@@ -5,7 +5,7 @@
 [![Auditoria](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml)
 [![Testes](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-39%20passando-2ea44f)
+![Testes](https://img.shields.io/badge/testes-42%20passando-2ea44f)
 ![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
@@ -41,7 +41,7 @@ A monitoria manual audita uma amostra pequena, leva dias para devolver feedback 
 | Conversas auditadas | **60 de 60** |
 | Acerto contra o gabarito plantado | **66 de 66** infrações, 0 falso positivo |
 | Nota média | **7,93** |
-| Testes automatizados | **39** |
+| Testes automatizados | **42** |
 
 Tabela completa em [docs/regras.md](docs/regras.md).
 
