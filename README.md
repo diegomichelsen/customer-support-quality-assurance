@@ -4,7 +4,7 @@
 
 [![Auditoria](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml)
 [![Testes](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Testes](https://img.shields.io/badge/testes-42%20passando-2ea44f)
 ![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
