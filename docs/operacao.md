@@ -23,7 +23,7 @@ docker compose up --build
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python -m src.gerar_dados          # opcional: regera as 60 conversas
 python -m src.auditoria            # roda o pipeline
 pytest -q                          # testes
