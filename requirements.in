@@ -7,5 +7,5 @@ openpyxl>=3.1          # relatório Excel
 anthropic>=1.0         # agente auditor e triagem com Claude (opcional: sem chave roda em modo simulado)
 
 # Banco de dados (opcional: PostgreSQL / Supabase)
-psycopg[binary]>=3.1
+psycopg[binary]>=3.3.11
 python-dotenv>=1.0
