@@ -9,7 +9,7 @@
 
 ```bash
 cp .env.example .env                        # preencha DATABASE_URL
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python scripts/generate_synthetic_data.py   # gera 50 conversas fictícias
 python scripts/import_conversations.py      # carrega no PostgreSQL
 docker compose up --build                   # API em http://localhost:8000/docs

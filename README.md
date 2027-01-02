@@ -68,7 +68,7 @@ Camadas, arquivos e decisões de qualidade em [docs/arquitetura.md](docs/arquite
 git clone https://github.com/diegomichelsen/customer-support-quality-assurance.git
 cd customer-support-quality-assurance
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python -m src.auditoria     # auditoria completa e painel
 pytest                      # testes
 ```
@@ -83,6 +83,9 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8
 | [Regras e resultados](docs/regras.md) | regras de negócio, critérios e resultados completos |
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 | [Especificação funcional](docs/especificacao.md) | requisitos e escopo completos |
+| [Contexto](docs/contexto.md) | o problema em detalhe e a visão geral (PT e EN) |
+| [Como contribuir](CONTRIBUTING.md) | ambiente, verificações e padrão de commits |
+| [Changelog](CHANGELOG.md) | histórico de mudanças |
 
 ## 🗺️ Roadmap
 
