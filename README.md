@@ -1,23 +1,30 @@
-# Customer Support Quality Assurance
+# 🎧 Auditoria de Atendimento com IA (triagem + RAG + agente auditor)
 
 **Auditoria de atendimento com IA que avalia todas as conversas, aponta a infração com evidência e calcula a nota em código.**
 
-[![CI](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml/badge.svg?branch=main)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml)
-[![Auditoria diária](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml/badge.svg?branch=main)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-[![Licença MIT](https://img.shields.io/badge/licença-MIT-blue)](LICENSE)
+[![Auditoria](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/auditoria.yml)
+[![Testes](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml/badge.svg)](https://github.com/diegomichelsen/customer-support-quality-assurance/actions/workflows/testes.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Testes](https://img.shields.io/badge/testes-39%20passando-2ea44f)
+![n8n](https://img.shields.io/badge/n8n-orquestração-EA4B71?logo=n8n&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?logo=claude&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-0F766E)
+![Slack](https://img.shields.io/badge/Slack-4A154B)
 
-**[Demo ao vivo](https://diegomichelsen.github.io/customer-support-quality-assurance/)** · [Simulador](https://diegomichelsen.github.io/customer-support-quality-assurance/simulador.html) · [Arquitetura](docs/arquitetura.md) · [Regras e resultados](docs/regras.md) · [Operação](docs/operacao.md)
+👉 **[Demo ao vivo](https://diegomichelsen.github.io/customer-support-quality-assurance/)** · [Simulador](https://diegomichelsen.github.io/customer-support-quality-assurance/simulador.html) · [Arquitetura](docs/arquitetura.md) · [Regras e resultados](docs/regras.md) · [Operação](docs/operacao.md)
 
 ![Demonstração: Simulador rodando a auditoria passo a passo e o lote completo](docs/demo.gif)
 
 > **EN** · Automated QA for support conversations: triage, RAG over quality rules and an auditor agent that cites evidence, with scores computed in code and averaged per agent. All demo data is fictional.
 
-## Problema
+## 🔎 Problema
 
 A monitoria manual audita uma amostra pequena, leva dias para devolver feedback e varia de monitor para monitor. Infrações graves, como pedido de senha, aparecem tarde.
 
-## Solução
+## 💡 Solução
 
 - **Cobertura total:** toda conversa passa por triagem, RAG e auditor.
 - **Evidência em cada infração:** regra, turno e trecho citados.
@@ -25,7 +32,7 @@ A monitoria manual audita uma amostra pequena, leva dias para devolver feedback 
 - **Justo com o analista:** falas do bot e da IA são contexto, não infração.
 - **Simulador no navegador:** o mesmo motor, com paridade testada contra o Python.
 
-## Resultados
+## 📊 Resultados
 
 60 conversas fictícias, no modo simulado:
 
@@ -38,7 +45,7 @@ A monitoria manual audita uma amostra pequena, leva dias para devolver feedback 
 
 Tabela completa em [docs/regras.md](docs/regras.md).
 
-## Arquitetura
+## 🏗️ Arquitetura
 
 ```mermaid
 flowchart LR
@@ -55,7 +62,7 @@ flowchart LR
 
 Camadas, arquivos e decisões de qualidade em [docs/arquitetura.md](docs/arquitetura.md).
 
-## Como rodar
+## 🚀 Como rodar
 
 ```bash
 git clone https://github.com/diegomichelsen/customer-support-quality-assurance.git
@@ -68,7 +75,7 @@ pytest                      # testes
 
 O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8n, use `docker compose up --build`. Configuração e publicação em [docs/operacao.md](docs/operacao.md).
 
-## Documentação
+## 📚 Documentação
 
 | Documento | Conteúdo |
 |---|---|
@@ -77,7 +84,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8
 | [Operação](docs/operacao.md) | instalação, configuração, publicação e caminho até a produção |
 | [Especificação funcional](docs/especificacao.md) | requisitos e escopo completos |
 
-## Roadmap
+## 🗺️ Roadmap
 
 - [x] Ingestão, triagem, RAG, agente auditor, nota e score por analista
 - [x] API por etapas e workflows n8n importados no Docker
@@ -89,7 +96,7 @@ O painel fica em `docs/index.html` e funciona offline. Para subir a API com o n8
 - [ ] Persistir auditorias no PostgreSQL com histórico de versões
 - [ ] Justificativa de CSAT baixo e abono
 
-## Licença e autor
+## 👤 Licença e autor
 
 Distribuído sob a licença [MIT](LICENSE). Conversas, clientes e analistas são fictícios.
 
