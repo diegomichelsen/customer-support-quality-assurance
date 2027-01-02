@@ -74,12 +74,12 @@ O motor (`docs/motor.js`) é uma tradução fiel de `src/triagem.py`, `src/rag.p
 ├── tests/                    # pytest
 ├── output/                   # gerado em runtime: auditoria.xlsx, execucao.log
 ├── docker-compose.yml · Dockerfile · requirements.txt · .env.example
-└── .github/workflows/        # auditoria.yml (diária) · testes.yml (push/PR)
+└── .github/workflows/        # auditoria.yml (diária) · testes.yml (push/PR) · release.yml (versão nova)
 ```
 
 ## Qualidade e confiabilidade
 
-- **39 testes** (pytest): cada faixa de desconto, deduplicação por regra, cada regra detectando sua infração, empatia condicional, tempo de resposta, bot/IA fora da auditoria, RAG (fixas + relevância), triagem, média por analista, validação de entrada, acerto de 100% contra o gabarito plantado, pipeline ponta a ponta, o encadeamento da API como o n8n faz e a paridade do motor JavaScript do simulador com o Python (80 conversas, roda com Node).
+- **42 testes** (pytest): cada faixa de desconto, deduplicação por regra, cada regra detectando sua infração, empatia condicional, tempo de resposta, bot/IA fora da auditoria, RAG (fixas + relevância), triagem, média por analista, validação de entrada, acerto de 100% contra o gabarito plantado, pipeline ponta a ponta, o encadeamento da API como o n8n faz e a paridade do motor JavaScript do simulador com o Python (80 conversas, roda com Node).
 - **CI antes da execução**: no workflow diário, o pytest é gate; se falhar, nada é publicado.
 - **Validação de entrada**: conversas sem analista, sem mensagens do analista, com `author_type` desconhecido ou mensagens sem texto/horário são descartadas e logadas.
 - **Reprodutível**: dados gerados com seed fixa; `data/gabarito.json` guarda as infrações plantadas.
